@@ -1,7 +1,7 @@
-"""M3 experiments: the SUE-T endpoint (sim/suet.py) on a one-hop fabric (sim/fabric.py).
-Writes plots to docs/experiments/img/m3-*.png and numbers to docs/experiments/suet-endpoint-results.json.
+"""The SUE-T endpoint (sim/suet.py) on a one-hop fabric (sim/fabric.py).
+Writes plots to docs/experiments/img/t*.png and numbers to docs/experiments/suet-endpoint-results.json.
 
-    .venv/bin/python tools/run_m3.py          # about a minute
+    .venv/bin/python tools/run_endpoint.py          # about a minute
 """
 
 import json
@@ -87,7 +87,7 @@ def t1_wire_table():
                      "ESUN 30 B, UDP/IP 54 B. ACKs ride on a reverse request (bare 64 B ACK per packet: table in the doc). Delivery mode: "
                      "a 16 B response command, packed like requests, whose packet needs its own ACK. RoCEv2: Eth/IP/UDP/BTH 54 B + RETH 16 B + "
                      "ICRC 4 B per write, 66 B ACKs.")
-    fig.savefig(IMG / "m3-t1-wire.png")
+    fig.savefig(IMG / "t1-wire.png")
     return res
 
 
@@ -125,7 +125,7 @@ def t2_packing_vs_load():
     a1.legend(h1 + h2, l1 + l2, fontsize=8, loc="center left")
     assumptions(fig, f"2 XPUs, A to B only, 1 MB as 256 B stores, UFH_16, operational ACK, one 800G port. {XPU_SIDE}. RODL: 64-packet "
                      f"window (dotted: 1024), 20 µs RTO. {LINK}. Latency = XPU hand-over to ACK received, queueing included.")
-    fig.savefig(IMG / "m3-t2-packing.png")
+    fig.savefig(IMG / "t2-packing.png")
     return res
 
 
@@ -185,7 +185,7 @@ def t4_where_the_retry_lives():
                      f"cable (far above real rates, to get events in a 3 ms run), 2 seeds averaged. LLR when on: 64 KB replay buffer, 2 µs "
                      f"replay timer, 8 retries. RODL: 64-packet window, Go-Back-N on a NACK or on the RTO (20 µs, or 4 µs where stated); "
                      f"SUE-lite: no retransmission, a loss closes the PDC and fails what is in flight. {XPU_SIDE}. {LINK}.")
-    fig.savefig(IMG / "m3-t4-retry.png")
+    fig.savefig(IMG / "t4-retry.png")
     return res
 
 
@@ -231,7 +231,7 @@ def t6_allreduce_tail():
                      f"all-gather steps of 128 KB loads from the previous one; one chunk per step in flight (no pipelining), a step starts "
                      f"when its data and the previous step's ACKs are in; start offsets random up to 300 ns, 12 seeds. UFH_16, RODL "
                      f"64-packet window. {XPU_SIDE}. {LINK}. Ideal = 2(n-1) chunks of 128 KB at 800G.")
-    fig.savefig(IMG / "m3-t6-allreduce.png")
+    fig.savefig(IMG / "t6-allreduce.png")
     return res
 
 

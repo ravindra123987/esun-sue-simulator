@@ -1,4 +1,4 @@
-// M5 pictures: N XPUs x P planes under one fault, for several recovery designs (tools/planes_trace.py).
+// N XPUs x P planes under one fault, for several recovery designs (tools/planes_trace.py).
 // Two views of one scenario: all designs side by side (rows), or one design's fabric in detail.
 window.SUE = window.SUE || {};
 SUE.planes = (function(){

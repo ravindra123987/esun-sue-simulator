@@ -1,4 +1,4 @@
-"""Workloads for the SUE-T endpoint: collectives made of 256 B loads and stores (plan.md M3).
+"""Workloads for the SUE-T endpoint: collectives made of 256 B loads and stores.
 
 A workload is pulled, not pushed: an endpoint asks `next_txn(xpu, now)` whenever its XPU
 command interface is free and its transmit buffer has room, so back-pressure reaches the XPU
@@ -69,7 +69,7 @@ class AllToAll(Workload):
 
 class Flows(Workload):
     """Named point-to-point transfers: [(src, dst, bytes), ...] as `size`-byte stores, round robin over a
-    sender's flows. `flow_done[(src, dst)]` is when a flow's last store completed (incast + victim, M5b)."""
+    sender's flows. `flow_done[(src, dst)]` is when a flow's last store completed (incast + victim)."""
 
     def __init__(self, flows, size=256, tc=0):
         super().__init__()

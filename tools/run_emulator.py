@@ -1,13 +1,13 @@
-"""M4 experiments: the netns emulator (emu/) under faults, and what its captures show.
+"""The netns emulator (emu/) under faults, and what its captures show.
 
 Two halves, because the lab needs root on Linux and the analysis needs only scapy:
 
     # in the VM, as root, repo on PYTHONPATH, EMU_PYTHON = a venv with scapy
     sudo env PYTHONPATH=$PWD PYTHONDONTWRITEBYTECODE=1 EMU_PYTHON=$HOME/esun-venv/bin/python \\
-        $HOME/esun-venv/bin/python tools/run_m4.py run --out $HOME/emu-out [--only clean,ber-llr]
+        $HOME/esun-venv/bin/python tools/run_emulator.py run --out $HOME/emu-out [--only clean,ber-llr]
 
     # anywhere, after copying the output directory back
-    .venv/bin/python tools/run_m4.py report <emu-out>      # -> docs/experiments/emulator-results.json, tables on stdout
+    .venv/bin/python tools/run_emulator.py report <emu-out>      # -> docs/experiments/emulator-results.json, tables on stdout
 """
 
 import argparse
@@ -40,7 +40,7 @@ SCENARIOS = {
 
 
 # ---------------------------------------------------------------------------------------------------------
-# M5b: four planes. The simulator's five designs (sim/planes.py) on real frames, with the emulator's
+# Four planes. The simulator's five designs (sim/planes.py) on real frames, with the emulator's
 # timers: LLR gives up after 50 ms x 9 = 450 ms, so with LLR the transport timer is 1 s; without it 0.2 s.
 PLANES, PB = 4, 1 << 20
 FAULT_S = 0.5
@@ -131,7 +131,7 @@ def report_planes(outdir):
 
 
 # ---------------------------------------------------------------------------------------------------------
-# Captures for the packet viewer (docs/viz, M4): two XPUs, XPU 0 -> XPU 1 only, so the path is
+# Captures for the packet viewer (docs/viz): two XPUs, XPU 0 -> XPU 1 only, so the path is
 # XPU A -> switch -> XPU B and both links of one run are captured (tools/pcap2trace.py reads them).
 VIEW = {
     "cap-clean": dict(ep=["--bytes-per-peer", "65536", "--senders", "0"]),
@@ -246,7 +246,7 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--only", default="")
     r.add_argument("--designs", default="", help="--planes only: comma list of designs")
-    r.add_argument("--planes", action="store_true", help="the four-plane M5b scenarios instead of the M4 ones")
+    r.add_argument("--planes", action="store_true", help="the four-plane scenarios instead of the single-plane ones")
     r.add_argument("--viewer", action="store_true", help="two-XPU path captures for the packet viewer")
     p = sub.add_parser("report")
     p.add_argument("outdir")

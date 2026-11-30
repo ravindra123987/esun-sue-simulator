@@ -3,7 +3,7 @@
 One process opens a packet socket inside every XPU namespace (os.setns), sends frames built by
 sue/frame.py from one XPU and records what arrives where. Each check states the behaviour it tests
 and the spec or decision behind it. Needs root on Linux and the lab built with switch="bmv2"; run by
-tools/run_m6.py.
+tools/run_p4.py.
 """
 
 import os
@@ -42,7 +42,7 @@ def open_in_ns(ns, ifname):
 
 
 def summary(frame: bytes) -> dict:
-    """The fields of a frame the switch reads or rewrites, for the packet viewer (M6)."""
+    """The fields of a frame the switch reads or rewrites, for the packet viewer."""
     from scapy.layers.inet import IP
     res = {"len": len(frame)}
     if len(frame) >= 16 and frame[12:14] == b"\xe7\x90" and (frame[0] & 0xCE) == 0x42:
@@ -73,7 +73,7 @@ class Rig:
     def __init__(self, n):
         self.n = n
         self.socks = {i: open_in_ns(f"xpu{i}", "eth0") for i in range(n)}
-        self.sent = []                          # every frame sent, in order, with what came out (M6 viewer)
+        self.sent = []                          # every frame sent, in order, with what came out
 
     def drain(self):
         for s in self.socks.values():

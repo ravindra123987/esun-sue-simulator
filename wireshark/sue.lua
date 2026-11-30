@@ -5,7 +5,7 @@
 --   * RODL general header, pds.type 15 (UEC 1.1 §3.5.10.5, Fig 3-67)
 --   * Unified Local SES: UET_HDR_REQUEST_LCL ac=0/ac=1, UET_HDR_RESPONSE_DATA_LCL (§3.4.3.3, Fig 3-28)
 --   * UET CRC over UFH_16 (masked dscp/ecn, hidden expected PSN), over UDP/IPv4,
---     and over ESUN (project rule, docs/findings/m1-decisions.md D3)
+--     and over ESUN (project rule, docs/findings/decisions.md D3)
 --   * ESUN header (OCP ESUN 1.0 §5.2) on a configurable EtherType
 --
 -- Structured the way the C port would be (see wireshark/UPSTREAM.md):

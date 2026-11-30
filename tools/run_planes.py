@@ -1,9 +1,9 @@
-"""M5: where should the retry live? Five recovery designs under six faults on a 4-XPU x 4-plane fabric.
+"""Where should the retry live? Five recovery designs under six faults on a 4-XPU x 4-plane fabric.
 
-Writes docs/experiments/img/m5-*.png and docs/experiments/planes-results.json; the write-up is
+Writes docs/experiments/img/*.png and docs/experiments/planes-results.json; the write-up is
 docs/where-should-retry-live.md.
 
-    .venv/bin/python tools/run_m5.py            # about two minutes
+    .venv/bin/python tools/run_planes.py            # about two minutes
 """
 
 import json
@@ -118,7 +118,7 @@ CONG_BYTES = 4 << 20
 
 
 def congestion():
-    """M5b: a 3:1 incast into XPU 0 plus a victim flow XPU 1 -> XPU 2, lossless vs lossy vs trimming."""
+    """A 3:1 incast into XPU 0 plus a victim flow XPU 1 -> XPU 2, lossless vs lossy vs trimming."""
     PL.INCAST[:] = [(s, 0, CONG_BYTES) for s in (1, 2, 3)]
     PL.VICTIM = (1, 2, CONG_BYTES)
     res = {"designs": {}, "qlimit": {}}
@@ -153,7 +153,7 @@ def congestion():
     a1.set_xticks(list(xs))
     a1.set_xticklabels([CONG_LABEL[d].replace(", ", ",\n") for d in names], fontsize=6.5)
     a1.set_ylabel("completion (us)")
-    a1.set_title("M5b  incast + victim, by what the fabric does")
+    a1.set_title("incast + victim, by what the fabric does")
     from matplotlib.patches import Patch
     a1.legend(handles=[Patch(facecolor="#999", label="incast (3 x 4 MB into XPU 0)"),
                        Patch(facecolor="#999", alpha=0.45, hatch="//", label="victim (XPU 1 -> XPU 2)")], fontsize=7)
@@ -164,7 +164,7 @@ def congestion():
     a2.set_xticklabels([f"{q >> 10}K" for q in qs])
     a2.set_xlabel("switch egress queue (bytes per port)")
     a2.set_ylabel("all flows done (us)")
-    a2.set_title("M5b  drop vs trim as the buffer shrinks")
+    a2.set_title("drop vs trim as the buffer shrinks")
     a2.legend(fontsize=7)
     assumptions(fig, f"{N} XPUs x {P} planes; XPUs 1-3 each write {CONG_BYTES >> 20} MB to XPU 0 while XPU 1 also writes "
                 f"{CONG_BYTES >> 20} MB to XPU 2; 256 B stores packed to 2 KB, operational ACKs, no congestion control. "
@@ -172,7 +172,7 @@ def congestion():
                 "64 KB egress queue per switch port (left) or as swept (right), drop-tail or trim to a 64 B header served "
                 "first; transport timer 10 us; a trimmed packet is NACKed at once and resent. Pinned PDCs use port "
                 "(src + dst) mod 4, which puts the three incast senders on three different planes.")
-    fig.savefig(IMG / "m5-congestion.png")
+    fig.savefig(IMG / "congestion.png")
     return res
 
 
@@ -199,12 +199,12 @@ def ber_sweep():
     ax.set_yscale("log")
     ax.set_xlabel("post-FEC bit error rate on every plane-1 cable")
     ax.set_ylabel("all-to-all completion (us)")
-    ax.set_title("M5  repair the plane (LLR) or leave it (transport)?")
+    ax.set_title("repair the plane (LLR) or leave it (transport)?")
     ax.legend(fontsize=7.5)
     assumptions(fig, ASSUME.replace(" Faults on plane 1 at 5 us.", "") + " Errors on plane 1 from the start; seed 1. "
                 "MRC-style marks a port bad after one timeout and probes it back every 20 us; MetaRoCE-style after three, "
                 "back after 500 us; with LLR on, errors rarely reach the transport, so it never leaves the plane.")
-    fig.savefig(IMG / "m5-ber-sweep.png")
+    fig.savefig(IMG / "ber-sweep.png")
     return res
 
 
@@ -228,9 +228,9 @@ def main():
                   f"fin {a['finished_us']} p99 {a['lat_p99_us']} max {a['lat_max_us']} retx {a['retx']} rto {a['rtos']} "
                   f"mv {a['moves']} bad {a['bad_marks']} rest {a['restores']} fatal {a['fatal']} llr {a['llr_replays']} "
                   f"fl {a['llr_flushes']} drop {a['sw_dropped']}", flush=True)
-    timeline_plot(res, "plane-kill", "m5-plane-kill.png", "M5  Plane 1 dies at 5 us")
-    timeline_plot(res, "remote-link", "m5-remote-link.png", "M5  Switch 1 -> XPU 2 link dies at 5 us")
-    timeline_plot(res, "plane-flap", "m5-plane-flap.png", "M5  Plane 1 down from 5 to 15 us")
+    timeline_plot(res, "plane-kill", "plane-kill.png", "Plane 1 dies at 5 us")
+    timeline_plot(res, "remote-link", "remote-link.png", "Switch 1 -> XPU 2 link dies at 5 us")
+    timeline_plot(res, "plane-flap", "plane-flap.png", "Plane 1 down from 5 to 15 us")
     slim = {sc: {d: {k: v for k, v in a.items() if k != "timeline"} for d, a in ds.items()} for sc, ds in res.items()}
     (OUT / "planes-results.json").write_text(json.dumps(slim, indent=1))
 

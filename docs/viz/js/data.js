@@ -7,7 +7,7 @@ const ALL1 = (1 << 20) - 1;
 const SENDER = {a2s:"A", s2b:"S7", s2a:"S1", b2s:"B"}, REVTO = {s2a:"A", b2s:"S7"}, REVFROM = {s2a:"S1", b2s:"B"};
 const WHERE = {A:["XPU A", "dev-a"], S1:["Switch · port 1", "dev-s"], S7:["Switch · port 7", "dev-s"], B:["XPU B", "dev-b"],
   h1:["Hop 1 cable", "muted"], h2:["Hop 2 cable", "muted"], cmd:["You", "accent"],
-  // M5: the designs and the fabric
+  // the designs and the fabric
   "sue-t":["SUE-T 1.0", "dev-a"], "sue-t+fo":["SUE-T + failover", "init"], metaroce:["MetaRoCE-style", "ok"], mrc:["MRC-style", "accent"],
   "mrc+llr":["MRC + LLR", "dev-b"], "rodl-spray":["spray, in order", "dev-a"], "rud-spray":["spray, SACK", "ok"], fab:["Fabric", "muted"],
   p4:["P4 switch", "dev-s"]};
@@ -20,7 +20,7 @@ const isDown = (d, h, t) => d.cfg.hops[h].down.some(([a, b]) => a <= t && t < b)
 function newData(meta, cfg){
   return {id:meta.id, title:meta.title, summary:meta.summary, watch:meta.watch, result:meta.result || null, cfg, kind:cfg.kind || "link",
     unit:cfg.time_unit || "ns", extra:meta.extra || null,
-    // captured runs (M4): what crossed each direction, as sorted times, for counts at any moment
+    // captured runs: what crossed each direction, as sorted times, for counts at any moment
     cap:{a2s:capZero(), s2a:capZero(), s2b:capZero(), b2s:capZero()},
     frames:{a2s:[], s2b:[], s2a:[], b2s:[]}, ctl:[], snaps:{A:[], S1:[], S7:[], B:[]}, rx:{S1:[], B:[], S7:[], A:[]},
     swq:[], swqBy:new Map(), swq2:[], swq2By:new Map(), nq:[], nqBy:new Map(), seqFid:{a2s:new Map(), s2b:new Map(), s2a:new Map(), b2s:new Map()},

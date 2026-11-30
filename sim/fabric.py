@@ -1,6 +1,6 @@
 """N XPUs, each with P ports, one switch per port plane (SUE-T §5: single hop, Figure 2).
 
-Every link is the M2 link (sim/mac.py): LLR and CBFC per cable end, one lossless VC per
+Every link is the simulated link (sim/mac.py): LLR and CBFC per cable end, one lossless VC per
 traffic class. XPU i's port p is cabled to port i of switch p. A switch stores and forwards
 with virtual output queueing: egress port e takes the oldest frame addressed to it from any
 ingress buffer, after `pipeline_ns` (RM104 App A budgets < 250 ns). Ingress buffers are the

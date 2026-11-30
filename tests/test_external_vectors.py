@@ -3,7 +3,7 @@
 Wireshark's test/captures/uet-generated-crc-encaps.pcap was produced by other
 people's code and is verified by packet-uet.c, which reads the trailer
 big-endian. Matching it pins the CRC32C algorithm, the IPv4 coverage start,
-the zeroed UDP checksum and the trailer byte order (m1-decisions.md D8).
+the zeroed UDP checksum and the trailer byte order (decisions.md D8).
 """
 
 from pathlib import Path

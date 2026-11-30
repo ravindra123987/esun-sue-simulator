@@ -1,7 +1,7 @@
-"""Turn emulator captures (M4) into packet-viewer events: what actually crossed the wire, replayed on the
+"""Turn emulator captures into packet-viewer events: what actually crossed the wire, replayed on the
 same path picture as the simulator's runs.
 
-A path capture is two pcaps from one run of the M4 lab with two XPUs (tools/run_m4.py run --viewer):
+A path capture is two pcaps from one run of the emulator lab with two XPUs (tools/run_emulator.py run --viewer):
 link0.pcap is hop 1 (XPU A <-> switch port "1"), link1.pcap is hop 2 (switch port "7" <-> XPU B), each
 taken on the switch side of the veth, so it holds both directions. The emulator's link-layer shim
 (emu/shim.py, decision E1) puts the LLR sequence number, LLR_ACK/NACK/INIT/INIT_ECHO and CF_Update on

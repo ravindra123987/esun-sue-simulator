@@ -1,4 +1,4 @@
-"""Packet-viewer data for M5: the five recovery designs on the 4 x 4 fabric, one fault at a time.
+"""Packet-viewer data for the five recovery designs on the 4 x 4 fabric, one fault at a time.
 
 A fabric run has 32 cable ends and far too many frames and control blocks to ship one by one, so each
 design's run is reduced to time bins (`BIN_NS`): data bytes per cable direction (utilisation), the LLR
@@ -199,7 +199,7 @@ def _merge_cable_notes(notes):
     return out
 
 
-# the T5 reorder case (M3, docs/where-should-retry-live.md): spraying over two planes of unequal delay
+# the T5 reorder case (docs/where-should-retry-live.md): spraying over two planes of unequal delay
 def build_reorder():
     from sim.fabric import Fabric
     from sim.model import LinkCfg, LLRCfg

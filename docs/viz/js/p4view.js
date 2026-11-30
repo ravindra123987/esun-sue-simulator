@@ -1,4 +1,4 @@
-// M6 picture: one test frame at a time through the P4 switch's pipeline, as bmv2 logged it (tools/p4_trace.py).
+// One test frame at a time through the P4 switch's pipeline, as bmv2 logged it (tools/p4_trace.py).
 // Frame in -> parser -> ingress tables -> queues -> egress -> deparser -> what each XPU received.
 window.SUE = window.SUE || {};
 SUE.p4 = (function(){

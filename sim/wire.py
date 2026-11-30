@@ -1,6 +1,6 @@
 """Byte accounting for SUE-T packets on each header stack, and the RoCEv2 baseline (SUE-T §7.2.3).
 
-Everything the endpoint model (sim/suet.py) and the M3 efficiency tables put on the wire goes
+Everything the endpoint model (sim/suet.py) and the endpoint efficiency tables put on the wire goes
 through `packet_bytes`, so the simulator and the analytical numbers cannot disagree. The
 SUE-T sizes are checked against real frames built by sue/frame.py in tests/test_wire.py.
 
@@ -15,7 +15,7 @@ UET_CRC = 4                   # UEC §3.5.26
 MIN_BODY = 56                 # pad before the UET CRC so CRC + FCS reach the 64 B minimum (§3.5.26.1)
 SES_REQ0 = 12                 # UET_HDR_REQUEST_LCL, ac=0 (Fig 3-17)
 SES_REQ1 = 8                  # ac=1: 32-bit address offset (Fig 3-19)
-SES_RSP = 4                   # UET_HDR_RESPONSE_DATA_LCL (Fig 3-28; SUE-T §7.2.1 says 8, see m1-decisions finding 6)
+SES_RSP = 4                   # UET_HDR_RESPONSE_DATA_LCL (Fig 3-28; SUE-T §7.2.1 says 8, see decisions finding 6)
 EHL = {0: 0, 1: 4, 2: 8, 3: 16}
 
 # header bytes before the SES payload: {stack: {"req": request packet, "ack": PDS ACK packet}}

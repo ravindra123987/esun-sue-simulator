@@ -1,6 +1,6 @@
-# M6: a P4 switch for SUE-T over UFH_16 and ESUN
+# A P4 switch for SUE-T over UFH_16 and ESUN
 
-[p4/esun_switch.p4](../p4/esun_switch.p4) is a single-hop scale-up switch written in P4-16 for the v1model architecture and run in bmv2 `simple_switch`. It parses UFH_16 and ESUN, forwards on them, maps traffic classes to queues, decrements the ESUN TTL, marks ECN and keeps link-local frames off the fabric. `tools/run_m6.py` compiles it, puts it in the M4 lab in place of the Python switch, checks it frame by frame, and runs SUE-T traffic through it on one and four planes. The second half of this page maps each behaviour to SAI, the API a SONiC switch would be programmed through, including the UEC 1.1 §7.6 additions for LLR and CBFC.
+[p4/esun_switch.p4](../p4/esun_switch.p4) is a single-hop scale-up switch written in P4-16 for the v1model architecture and run in bmv2 `simple_switch`. It parses UFH_16 and ESUN, forwards on them, maps traffic classes to queues, decrements the ESUN TTL, marks ECN and keeps link-local frames off the fabric. `tools/run_p4.py` compiles it, puts it in the emulator lab in place of the Python switch, checks it frame by frame, and runs SUE-T traffic through it on one and four planes. The second half of this page maps each behaviour to SAI, the API a SONiC switch would be programmed through, including the UEC 1.1 §7.6 additions for LLR and CBFC.
 
 ## What the program does
 
@@ -39,11 +39,11 @@ What a P4 pipeline cannot do: **LLR and CBFC.** Both live below the MAC client, 
 | Non-ECT left unmarked | ECN semantics |
 | UFH_16 ACK (PDS type 7) forwarded and CRC good | ACKs share the overlay |
 
-The two CRC checks are the useful ones: decisions D3 (CRC over ESUN masks CoS, ECN and TTL) and the UFH_16 masking rule were made on paper in M1; here a switch rewrites exactly those fields and the receiver's CRC still verifies.
+The two CRC checks are the useful ones: decisions D3 (CRC over ESUN masks CoS, ECN and TTL) and the UFH_16 masking rule were made on paper when the packet layers were written; here a switch rewrites exactly those fields and the receiver's CRC still verifies.
 
 ## SUE-T traffic through bmv2
 
-The M4/M5 endpoints, four XPUs, through one bmv2 instance per plane (plain links, no LLR, no CBFC):
+The emulator endpoints, four XPUs, through one bmv2 instance per plane (plain links, no LLR, no CBFC):
 
 | Run | Result | bmv2 counters |
 |---|---|---|
@@ -54,11 +54,11 @@ The M4/M5 endpoints, four XPUs, through one bmv2 instance per plane (plain links
 
 The one-plane run limits each connection to 8 packets in flight (`--window 8`). With the default window, four XPUs offer more than one bmv2 instance forwards under Rosetta, its egress queues overflow, and the run spends its time resending (over a thousand resends in an earlier run): a measurement of the emulator, not of the transport. The four-plane runs spread the same load over four switches and do not need it. Times and counts move by a few per cent from run to run (wall-clock emulation).
 
-These repeat the M5 result on a third switch implementation: pinned connections cannot leave a dead plane, sprayed ones lose one timeout. The ACK count per queue also shows what TC separation buys: with traffic both ways (four-plane runs) the ACKs and requests share each link roughly half and half, and a strict-priority scheduler would keep ACKs from waiting behind 2 KB requests. bmv2's priority queueing is strict, but at the rates the lab reaches (a few thousand packets per second) its queues never build, so this run shows the mapping, not its benefit.
+These repeat the planes study result on a third switch implementation: pinned connections cannot leave a dead plane, sprayed ones lose one timeout. The ACK count per queue also shows what TC separation buys: with traffic both ways (four-plane runs) the ACKs and requests share each link roughly half and half, and a strict-priority scheduler would keep ACKs from waiting behind 2 KB requests. bmv2's priority queueing is strict, but at the rates the lab reaches (a few thousand packets per second) its queues never build, so this run shows the mapping, not its benefit.
 
 ### Every test frame, as bmv2 saw it
 
-`tools/run_m6.py` runs the frame checks with bmv2's debug log on (`--log-console --log-level debug`) and the program's own `log_msg` lines (parsed fields, the TTL rewrite, the ingress result, ECN marking). `emu/p4check.py` parses the log into one record per packet (parser states, headers, each table's key, hit or miss and action, egress port, dropped or sent) and pairs it with the frame sent and what each XPU received: 14 frames, 14 records. They are in `docs/experiments/p4-results.json` under `packets`, and the packet viewer's "P4 switch in bmv2 (M6)" scenario walks each one through the pipeline. Drop reasons for drops that are not a table miss (TTL, MAC control) are read from the program, since bmv2 logs a direct `drop()` call only as an egress port of 511.
+`tools/run_p4.py` runs the frame checks with bmv2's debug log on (`--log-console --log-level debug`) and the program's own `log_msg` lines (parsed fields, the TTL rewrite, the ingress result, ECN marking). `emu/p4check.py` parses the log into one record per packet (parser states, headers, each table's key, hit or miss and action, egress port, dropped or sent) and pairs it with the frame sent and what each XPU received: 14 frames, 14 records. They are in `docs/experiments/p4-results.json` under `packets`, and the packet viewer's "P4 switch in bmv2" scenario walks each one through the pipeline. Drop reasons for drops that are not a table miss (TTL, MAC control) are read from the program, since bmv2 logs a direct `drop()` call only as an egress port of 511.
 
 ## Mapping to SAI
 
@@ -79,7 +79,7 @@ A switch running SONiC is programmed through SAI. For each behaviour above, what
 |---|---|---|
 | UFH_16 dscp → queue | The UFH_16 "dscp" is byte 7 of the frame (inside the SA), not an IP DSCP, so `SAI_QOS_MAP_TYPE_DSCP_TO_TC` cannot see it. **SAI** UDF (`SAI_OBJECT_TYPE_UDF`, a UDF group on offset 7) in an ACL with `SAI_ACL_ENTRY_ATTR_ACTION_SET_TC`, then `SAI_QOS_MAP_TYPE_TC_TO_QUEUE` | A native map would need a new QoS map type |
 | ESUN CoS → queue | The same: UDF on the EH byte + ACL `SET_TC`, then TC → queue | The ESUN EH has no SAI parser support |
-| TC → CBFC virtual channel | **SAI master**: `SAI_QOS_MAP_TYPE_TC_TO_VC` (0x10), `SAI_QOS_MAP_TYPE_QUEUE_TO_VC` (0x11), `SAI_QOS_MAP_TYPE_DOT1P_DEI_TO_TC` (0x0f), bound by the **proposal**'s `SAI_PORT_ATTR_QOS_TC_TO_VC_MAP` / `SAI_PORT_ATTR_QOS_QUEUE_TO_VC_MAP` | — (what SUE-T needs: one lossless VC per TC, M3) |
+| TC → CBFC virtual channel | **SAI master**: `SAI_QOS_MAP_TYPE_TC_TO_VC` (0x10), `SAI_QOS_MAP_TYPE_QUEUE_TO_VC` (0x11), `SAI_QOS_MAP_TYPE_DOT1P_DEI_TO_TC` (0x0f), bound by the **proposal**'s `SAI_PORT_ATTR_QOS_TC_TO_VC_MAP` / `SAI_PORT_ATTR_QOS_QUEUE_TO_VC_MAP` | — (what SUE-T needs: one lossless VC per TC, the endpoint simulator) |
 
 ### LLR (UEC §5.1; §7.6.1.1 "new attributes and statistics on the port, and a Port LLR profile")
 
@@ -91,7 +91,7 @@ A switch running SONiC is programmed through SAI. For each behaviour above, what
 | re-INIT after FLUSH (`re_init`) | `..._RE_INIT_ON_FLUSH` (**proposal**) |
 | what INIT / FLUSH do to traffic (our model: block) | `..._INIT_LLR_FRAME_ACTION`, `..._FLUSH_LLR_FRAME_ACTION` with `sai_llr_frame_action_t` = `SAI_LLR_FRAME_ACTION_DISCARD` / `_BLOCK` / `_BEST_EFFORT` (enum in **SAI master**) |
 | `llr.enabled` | `SAI_PORT_ATTR_LLR_MODE_LOCAL`, `SAI_PORT_ATTR_LLR_MODE_REMOTE`, profile bound with `SAI_PORT_ATTR_LLR_PROFILE` (**proposal**) |
-| TX state (ADVANCE / REPLAY / INIT / FLUSH), RX state (SEND_ACKS / SEND_NACK / NACK_SENT) | `sai_port_llr_tx_status_t` = `SAI_PORT_LLR_TX_STATUS_OFF/_INIT/_ADVANCE/_REPLAY/_FLUSH`, `sai_port_llr_rx_status_t` = `SAI_PORT_LLR_RX_STATUS_OFF/_SEND_ACKS/_SEND_NACK/_NACK_SENT` (**SAI master**) — the same states our model implements, which is a useful cross-check of M2 |
+| TX state (ADVANCE / REPLAY / INIT / FLUSH), RX state (SEND_ACKS / SEND_NACK / NACK_SENT) | `sai_port_llr_tx_status_t` = `SAI_PORT_LLR_TX_STATUS_OFF/_INIT/_ADVANCE/_REPLAY/_FLUSH`, `sai_port_llr_rx_status_t` = `SAI_PORT_LLR_RX_STATUS_OFF/_SEND_ACKS/_SEND_NACK/_NACK_SENT` (**SAI master**) — the same states our model implements, which is a useful cross-check of the link simulator |
 | counters (replayed, NACKs, bad, duplicates, flushes) | `SAI_PORT_STAT_LLR_TX_REPLAY`, `..._TX_NACK_CTL_OS`, `..._RX_BAD`, `..._RX_DUPLICATE_SEQ`, `..._RX_MISSING_SEQ` and more (**proposal**); `SAI_PORT_ERROR_STATUS_LLR_TX_FLUSH` (**SAI master**) |
 
 ### CBFC (UEC §5.2; §7.6.1.2 "virtual channel, credit profile, credit pool")
@@ -105,7 +105,7 @@ A switch running SONiC is programmed through SAI. For each behaviour above, what
 | credits used / consumed / freed | `SAI_VIRTUAL_CHANNEL_STAT_SENDER_CREDITS_USED`, `..._CONSUMED`, `..._FREED`, `..._RECEIVER_CREDITS_CONSUMED`, `..._FREED` (**SAI master**) |
 | bringing a lossless VC up or down safely | `SAI_QUEUE_ATTR_PKT_ENQUEUE_ENABLE`, `SAI_QUEUE_ATTR_PKT_DEQUEUE_ENABLE` (**proposal**) |
 
-### Trimming and ECN (M5b)
+### Trimming and ECN
 
 | Model | SAI | Gap |
 |---|---|---|
@@ -124,12 +124,12 @@ The UEC §7.6 additions cover the link layer (LLR, CBFC, CSIG telemetry) and lea
 
 | # | Choice | What we do | The alternative |
 |---|---|---|---|
-| M6-1 | Architecture | v1model on bmv2 | PSA, or TNA for Tofino (none of the behaviours need more than v1model) |
-| M6-2 | TTL expiry | Drop a frame that arrives with TTL ≤ 1 (decrement would reach 0) | Drop only at 0, forward at 1 (ESUN §5.2 says to decrement; the boundary is ours) |
-| M6-3 | UFH_16 forwarding key | The full 16-bit container | The low 12 bits only (dst_addr), treating the top nibble as reserved |
-| M6-4 | Queue mapping | dscp / CoS value = priority; requests TC 0, ACKs TC 1 | A table that puts ACKs above requests explicitly, or a WRR scheduler |
-| M6-5 | ECN threshold | A register, off by default, depth in packets | A per-queue threshold in bytes, or a RED-like ramp |
-| M6-6 | Links in the lab | Plain frames, no LLR, no CBFC (bmv2 has no MAC) | The Python link layer in front of bmv2 (a shim process per port) |
+| P4-1 | Architecture | v1model on bmv2 | PSA, or TNA for Tofino (none of the behaviours need more than v1model) |
+| P4-2 | TTL expiry | Drop a frame that arrives with TTL ≤ 1 (decrement would reach 0) | Drop only at 0, forward at 1 (ESUN §5.2 says to decrement; the boundary is ours) |
+| P4-3 | UFH_16 forwarding key | The full 16-bit container | The low 12 bits only (dst_addr), treating the top nibble as reserved |
+| P4-4 | Queue mapping | dscp / CoS value = priority; requests TC 0, ACKs TC 1 | A table that puts ACKs above requests explicitly, or a WRR scheduler |
+| P4-5 | ECN threshold | A register, off by default, depth in packets | A per-queue threshold in bytes, or a RED-like ramp |
+| P4-6 | Links in the lab | Plain frames, no LLR, no CBFC (bmv2 has no MAC) | The Python link layer in front of bmv2 (a shim process per port) |
 
 ## How to run it
 
@@ -140,7 +140,7 @@ limactl shell clab
 cd /Users/<you>/ws/personal/esun-sue-simulator
 sudo docker pull p4lang/p4c:latest
 sudo env PYTHONPATH=$PWD PYTHONDONTWRITEBYTECODE=1 EMU_PYTHON=$HOME/esun-venv/bin/python \
-    $HOME/esun-venv/bin/python tools/run_m6.py --out $HOME/m6-out --compile-to $HOME/p4build
+    $HOME/esun-venv/bin/python tools/run_p4.py --out $HOME/m6-out --compile-to $HOME/p4build
 ```
 
 `p4/build/esun_switch.json` is the compiled program the lab loads (committed, so bmv2 runs without compiling first); `tests/test_p4.py` checks it against the Scapy layers and checks the recorded bmv2 results. Lab details: `emu.lab.Lab(switch="bmv2")` starts one `simple_switch` per plane inside the plane's namespace (`docker run --network host --pid host -v /var/run/netns:/var/run/netns ... ip netns exec swP simple_switch`), loads the tables through `simple_switch_CLI`, and reads the counters at the end of a run.

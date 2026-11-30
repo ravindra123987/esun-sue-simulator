@@ -106,7 +106,7 @@ const R = {
   p1:[528, 96, 100, 204], c1:[528, 312, 100, 200], sbuf:[638, 96, 126, 416], p7:[774, 96, 138, 204], rb7:[774, 312, 138, 200],
   nicB:[1132, 74, 202, 446], rxB:[1140, 96, 90, 204], cB:[1140, 312, 90, 200], bufB:[1236, 96, 90, 416], hbmB:[1338, 96, 74, 416],
   h1:[316, LT - 56, 200, LR - LT + 116], h2:[924, LT - 56, 200, LR - LT + 116],
-  capAtx:[30, 96, 272, 204], capArx:[30, 312, 272, 200], epB:[1236, 96, 176, 416],          // captured runs (M4)
+  capAtx:[30, 96, 272, 204], capArx:[30, 312, 272, 200], epB:[1236, 96, 176, 416],          // captured runs
 };
 const BLOCK_NAMES = {hbmA:"XPU A · HBM send queue", cred:"XPU A · credit gate", llrA:"XPU A · LLR transmit", rbA:"XPU A · replay buffer",
   p1:"Switch · port 1 RX", c1:"Switch · port 1 control TX", sbuf:"Switch · ingress buffer", p7:"Switch · port 7 TX", rb7:"Switch · port 7 replay buffer",
@@ -170,7 +170,7 @@ function drawPath(cv, d, t, opts){
   return v;
 }
 
-// ---------------------------------------------------------------- captured runs (M4): only what crossed the wire
+// ---------------------------------------------------------------- captured runs: only what crossed the wire
 function rows(g, x, y, w, list, size = 11.5){
   list.forEach(([k, val, bad], i) => {
     T(g, k, x, y + i * 17, {s:size, c:C.muted});

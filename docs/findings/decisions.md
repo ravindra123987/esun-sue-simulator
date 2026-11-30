@@ -1,4 +1,4 @@
-# M1 decisions and spec findings
+# Decisions and spec findings
 
 Choices the specs leave open, which the Scapy layers (`sue/`), the dissector (`wireshark/sue.lua`) and the golden pcaps all follow. Each one is a constant in `sue/consts.py` or a dissector preference, so it can change when the spec does. An independent review of commit 83cf93d (2026-11-14) challenged several of them; its points are folded in below.
 
@@ -30,7 +30,7 @@ Choices the specs leave open, which the Scapy layers (`sue/`), the dissector (`w
 6. **SUE-T vs UEC sizes.** SUE-T §6 (p12) calls the RODL header "8 bytes" (UEC: 12 B general; the compressed form over UFH_16 is folded into 16 B). SUE-T §7.2.1 (p17) says "UET_HDR_RESPONSE_LCL uses 8 bytes" (UEC: 4 B, Fig 3-28).
 7. **SUE-T response opcode.** SUE-T uses a single response opcode, 0x2 (UET_RESPONSE_W_DATA) with payload_length = 0 for stores; UEC Fig 3-123 uses UET_RESPONSE (0x1). The goldens follow UEC; both decode.
 8. **CRC byte order** (D8): UEC states it two ways.
-9. **Wireshark** (`packet-uet.c`, UEC 1.0.1) decodes none of the UEC 1.1 frames; tshark 4.6.9 shows the UDP case as "Data". This is the M1b target.
+9. **Wireshark** (`packet-uet.c`, UEC 1.0.1) decodes none of the UEC 1.1 frames; tshark 4.6.9 shows the UDP case as "Data". This is the target of the Wireshark upstream work.
 
 ## Review findings and what changed
 

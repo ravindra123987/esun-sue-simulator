@@ -1,7 +1,7 @@
 """Code points and configuration shared by the layers, the CRC and the dissector.
 
 Every value cites where it comes from. Values marked DECISION are not fixed by
-any spec; they are this project's choice and are recorded in docs/findings/m1-decisions.md.
+any spec; they are this project's choice and are recorded in docs/findings/decisions.md.
 """
 
 # --- Ethernet ---------------------------------------------------------------

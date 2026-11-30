@@ -25,4 +25,4 @@ tshark -X lua_script:wireshark/sue.lua -r pcaps/golden/09-ufh16-conversation.pca
 
 For single-frame syn=0 captures (02–04) the dissector has not seen a syn for that PDC, so it shows the CRC as Unverified. Pass the PSN to check it: `-o sue.assume_psn:1042`.
 
-Project decisions baked into these frames (ESUN EtherType, CRC byte order, hidden-PSN placement, …) are listed in [docs/findings/m1-decisions.md](../../docs/findings/m1-decisions.md).
+Project decisions baked into these frames (ESUN EtherType, CRC byte order, hidden-PSN placement, …) are listed in [docs/findings/decisions.md](../../docs/findings/decisions.md).

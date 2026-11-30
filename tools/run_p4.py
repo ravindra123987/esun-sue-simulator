@@ -1,9 +1,9 @@
-"""M6: the P4 switch (p4/esun_switch.p4) in bmv2: compile, frame-level checks, and SUE-T traffic through it.
+"""The P4 switch (p4/esun_switch.p4) in bmv2: compile, frame-level checks, and SUE-T traffic through it.
 
 Runs in the VM as root, with Docker and the p4lang/p4c image (it carries p4c and bmv2 simple_switch):
 
     sudo env PYTHONPATH=$PWD PYTHONDONTWRITEBYTECODE=1 EMU_PYTHON=$HOME/esun-venv/bin/python \\
-        $HOME/esun-venv/bin/python tools/run_m6.py --out $HOME/m6-out [--compile-to $HOME/p4build]
+        $HOME/esun-venv/bin/python tools/run_p4.py --out $HOME/m6-out [--compile-to $HOME/p4build]
 
 Writes <out>/p4-results.json; copy it to docs/experiments/ and the compiled JSON to p4/build/.
 """

@@ -1,6 +1,6 @@
 """The emulator's link layer and endpoint (emu/), run over an in-memory wire: no namespaces, no root.
 
-The netns lab itself (emu/lab.py) only runs as root on Linux; tools/run_m4.py drives it in the VM.
+The netns lab itself (emu/lab.py) only runs as root on Linux; tools/run_emulator.py drives it in the VM.
 """
 
 import time
@@ -352,7 +352,7 @@ def test_switch_lookup_reads_the_ufh16_destination():
     assert dst_port_of(b"\xff" * 60) == -1
 
 
-# ---------------------------------------------------------------------- several planes (M5b)
+# ---------------------------------------------------------------------- several planes
 from emu.endpoint import PortSource  # noqa: E402
 
 

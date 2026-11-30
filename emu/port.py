@@ -44,7 +44,7 @@ class PortCfg:
     init_retry_s: float = 0.01      # LLR_INIT repeat interval while waiting for the echo
     burst: int = 8                  # frames per transmit opportunity before the loop reads the socket again
     shim: bool = True               # False: plain frames on the wire, no link units (a NIC without LLR/CBFC
-                                    # next to a switch that has neither, e.g. the P4 switch of M6)
+                                    # next to a switch that has neither, e.g. the P4 switch)
     cbfc: bool = True
     credit_size: int = 64
     total_credits: int = 1024       # our receive buffer, per VC

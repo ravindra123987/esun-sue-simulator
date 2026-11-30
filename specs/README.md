@@ -1,6 +1,6 @@
 # Specs
 
-These are local reference copies of public specs, downloaded on 2026-11-13. The PDFs are git-ignored and are not redistributed; get them again from the source URLs below.
+These are local reference copies of public specs, downloaded in November 2026. The PDFs are git-ignored and are not redistributed; get them again from the source URLs below.
 
 | File | What it is | Version / date | Source |
 |---|---|---|---|
@@ -10,6 +10,9 @@ These are local reference copies of public specs, downloaded on 2026-11-13. The 
 | `uec-spec-1.1-release-notes.pdf` | What changed from 1.0.3 to 1.1 (Unified Local / RODL are new in 1.1) | 1.1 | same page |
 | `esun-network-operator-requirements-rev1.0.pdf` | **ESUN 1.0**: "OCP ESUN – Network Operator Requirements – Base Specification Rev 1.0" (Meta + Microsoft). 4-byte ESUN header, PFC/CBFC/LLR requirements | 1.0, effective 2026-02-09, 16 pp | <https://www.opencompute.org/documents/ocp-esun-network-operator-requirements-base-specification-rev-1-0-final-pdf> (downloaded manually) |
 | `esun-1.0-overview-ieee-2026-04.pdf` | ESUN 1.0 overview slides (Meta/Microsoft) presented to IEEE 802.1/802.3 | April 2026, 16 slides | <https://www.ieee802.org/3/minutes/may26/incoming/> |
+| `ualink200-spec-v1.0-evaluation.pdf` | **UALink 200G 1.0**: the native UALink specification (protocol, transaction, data link and physical layers, switch, security) | 1.0, April 2025, evaluation copy, 253 pp | <https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink200_Specification_v1.0_Evaluation_Copy.pdf> |
+| `ualink-1.0-white-paper-2025-04.pdf` | UALink 1.0 white paper | April 2025, 11 pp | <https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-White_Paper_FINAL.pdf> |
+| `ualink-white-paper-2026-01.pdf` | UALink white paper with a comparison against NVLink and Ethernet scale-up | January 2026, 16 pp | <https://ualinkconsortium.org/wp-content/uploads/2026/01/UALink_White_Paper_Publication_FINAL_UPDATED.pdf> |
 
 ## Still to download manually (Cloudflare blocks scripted downloads)
 

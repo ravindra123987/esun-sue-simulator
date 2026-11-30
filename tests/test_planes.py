@@ -1,4 +1,4 @@
-"""M5: path policies (pin / failover / spray), out-of-order delivery with SACK, and plane faults (sim/planes.py)."""
+"""Path policies (pin / failover / spray), out-of-order delivery with SACK, and plane faults (sim/planes.py)."""
 
 import dataclasses
 
@@ -111,7 +111,7 @@ def test_plane_wires_names_both_directions():
     assert set(plane_wires(1, n=2)) == {"n0p1>s1", "n1p1>s1", "s1>n0p1", "s1>n1p1"}
 
 
-# ---------------------------------------------------------------------- congestion (M5b)
+# ---------------------------------------------------------------------- congestion
 from sim.planes import run_cong  # noqa: E402
 
 

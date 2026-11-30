@@ -12,7 +12,7 @@ What it does, on real frames built by sue/frame.py:
     bare ACK packet on the response VC; a gap is NACKed once with a NACK packet (RODL)
   - the receiver finds a syn=0 packet's PSN the way the dissector does: expected first, then a window
     around it, by recomputing the UET CRC
-  - several ports (one per plane, M5b) and three path policies, as in sim/suet.py: "pin" (the port is
+  - several ports (one per plane) and three path policies, as in sim/suet.py: "pin" (the port is
     a function of the peer, §6 step 6), "failover" (the PDC moves when its link's carrier drops or
     after RTOs), "spray" (every packet on any usable port; a port is marked bad after timeouts on it
     and comes back when a probe is answered, or after a timer)

@@ -18,7 +18,7 @@
  *     ESUN EH-ECN). register ecn_threshold[0]: 0 = off, k > 0 = mark when depth >= k - 1.
  *   - The switch rewrites only fields the UET CRC leaves out: UFH_16 dscp/ecn (byte 7, UEC
  *     §3.5.26.1) and ESUN CoS/ECN/TTL (decision D3). So the end-to-end CRC still verifies after it,
- *     which tools/run_m6.py checks.
+ *     which tools/run_p4.py checks.
  */
 #include <core.p4>
 #include <v1model.p4>
@@ -138,7 +138,7 @@ control SwIngress(inout headers_t hdr, inout meta_t meta, inout standard_metadat
     }
 
     apply {
-        // what the parser found, for the packet viewer's M6 overlay (bmv2 --log-console prints these)
+        // what the parser found, for the packet viewer's pipeline view (bmv2 --log-console prints these)
         if (hdr.ufh.isValid()) {
             log_msg("parsed ufh16 dst={} dscp={} ecn={} da_encode={}", {hdr.ufh.dst, hdr.ufh.dscp, hdr.ufh.ecn, hdr.ufh.da_encode});
         } else if (hdr.esun.isValid()) {

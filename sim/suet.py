@@ -1,4 +1,4 @@
-"""A SUE-T endpoint (SUE-T Base 1.0.0 §6–§7) on top of the M2 link model.
+"""A SUE-T endpoint (SUE-T Base 1.0.0 §6–§7) on top of the link model.
 
 What it models, with the spec step it comes from (§7, Figure 3):
   2–3  CMD_PDUs enter a transmit buffer queued per {dstXPU, TC}; the XPU command interface
@@ -49,7 +49,7 @@ class SUETCfg:
     tx_buf: int = 65536             # transmit buffer, bytes of payload queued before the XPU is held back
     rx_ns: float = 50.0             # unpack and hand to the XPU NOC (RM104 App A: bridge < 100 ns both ways)
     xpu_ns: float = 100.0           # the target XPU's time to execute a command and respond
-    # ---- multi-plane recovery (M5, docs/where-should-retry-live.md). SUE-T 1.0 leaves failover to future
+    # ---- multi-plane recovery (docs/where-should-retry-live.md). SUE-T 1.0 leaves failover to future
     # work (§7.5), so "pin" is the spec; the others are what an implementation, MetaRoCE or MRC would add.
     path: str = "pin"               # "pin": port fixed per {dstXPU, TC} (§6 step 6), never moves
                                     # "failover": the PDC moves to another port (local link down, or RTOs)
@@ -135,7 +135,7 @@ class Pdc:
         self.ack_dirty, self.ack_due = False, INF
         self.done = set()               # operational: PSNs the XPU finished, not yet contiguous (RUD: the SACK set)
         self.resp_data: deque = deque() # operational: (psn, [load Txn]) waiting for a data ACK packet
-        # multi-plane state (M5)
+        # multi-plane state
         self.port = None                # failover: the port this PDC sends on now
         self.rx_port = None             # the port the peer's last packet arrived on: ACKs go back that way
         self.streak = 0                 # RTOs without progress

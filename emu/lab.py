@@ -1,6 +1,6 @@
 """The lab: network namespaces, veths, captures, the switch and endpoint processes, faults.
 
-Topology (one plane; M5 adds more):
+Topology (one plane; the planes study adds more):
 
     xpu0 ns: eth0 (02:a0:00:00:00:00) ---veth--- sw0-p0 (02:5f:00:00:00:00) : sw0 ns, user-space switch
     xpu1 ns: eth0 (02:a0:00:00:00:01) ---veth--- sw0-p1 ...
@@ -86,7 +86,7 @@ class Lab:
                 self.dumps.append(p)
         time.sleep(0.5)                              # let tcpdump attach before the INIT handshake
 
-    # ------------------------------------------------------------ the P4 switch (M6)
+    # ------------------------------------------------------------ the P4 switch
     def bmv2_cmds(self):
         """Static tables: XPU i is behind port i (by UFH_16 destination and by MAC); TC 0 -> queue 0,
         TC 1 (ACKs, responses) -> queue 1; ESUN CoS c -> queue c."""

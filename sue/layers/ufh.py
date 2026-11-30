@@ -64,7 +64,7 @@ class UFH16RODL(Packet):
 
     @property
     def clear_psn_offset(self) -> int:
-        """syn=0: upper 12 bits of psn_state, signed (DECISION, see m1-decisions.md)."""
+        """syn=0: upper 12 bits of psn_state, signed (DECISION, see decisions.md)."""
         v = self.psn_state >> 12
         return v - (1 << 12) if v & 0x800 else v
 

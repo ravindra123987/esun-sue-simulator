@@ -1,6 +1,6 @@
 # sue.lua
 
-A Wireshark Lua dissector for what the built-in `packet-uet.c` (UEC 1.0.1) does not decode yet: UFH_16, RODL, the Unified Local SES headers, the ESUN header, and the UET CRC in all three layouts. It is the prototype for the M1b upstream contribution.
+A Wireshark Lua dissector for what the built-in `packet-uet.c` (UEC 1.0.1) does not decode yet: UFH_16, RODL, the Unified Local SES headers, the ESUN header, and the UET CRC in all three layouts. It is the prototype for the Wireshark upstream contribution.
 
 ## Use
 
@@ -30,7 +30,7 @@ Structured like the planned C change to `packet-uet.c` (see [UPSTREAM.md](UPSTRE
 | `sue.udp_port` | 4793 | UET over UDP |
 | `sue.assume_psn` | (empty) | PSN for a syn=0 frame whose PDC had no syn=1 in the capture |
 | `sue.psn_window` | 64 | How far from the expected PSN to search on a CRC mismatch (0 = off) |
-| `sue.psn_before_pad` | false | Put the hidden PSN right after the SES payload instead of after the padding (m1-decisions D6) |
+| `sue.psn_before_pad` | false | Put the hidden PSN right after the SES payload instead of after the padding (decisions D6) |
 | `sue.crc_le` | false | Read the UET CRC little-endian instead of big-endian (D8) |
 
 ## The hidden PSN

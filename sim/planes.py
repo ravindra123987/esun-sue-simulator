@@ -1,4 +1,4 @@
-"""M5: the same multi-plane fabric, five recovery designs, one set of faults (docs/where-should-retry-live.md).
+"""The same multi-plane fabric, five recovery designs, one set of faults (docs/where-should-retry-live.md).
 
 Designs are SUE-T endpoint configurations (sim/suet.py) plus whether the links run LLR:
 
@@ -27,7 +27,7 @@ INF = float("inf")
 N, P = 4, 4
 FAULT_AT = 5_000.0
 
-# rto: transport retransmission timer. With LLR on it must exceed LLR's worst case (2 µs x 9 = 18 µs, M3 T4);
+# rto: transport retransmission timer. With LLR on it must exceed LLR's worst case (2 µs x 9 = 18 µs, endpoint experiment T4);
 # with LLR off only the fabric round trip and queueing bound it.
 DESIGNS = {
     "sue-t":    dict(llr=True,  suet=dict(path="pin", order="rodl", rto_ns=20_000, max_rtos=8)),
@@ -92,7 +92,7 @@ def run(design, scenario, until=400_000.0, **kw):
 
 
 # ---------------------------------------------------------------------------------------------------------
-# M5b: congestion. XPUs 1-3 each write 1 MB to XPU 0 (a 3:1 incast into XPU 0's four downlinks) while XPU 1
+# Congestion. XPUs 1-3 each write 1 MB to XPU 0 (a 3:1 incast into XPU 0's four downlinks) while XPU 1
 # also writes 1 MB to XPU 2 (the victim: its traffic shares XPU 1's uplinks and the switches' ingress
 # buffers with the incast, but its own destination is idle). No congestion control anywhere: what differs
 # is what the fabric does with a full queue.

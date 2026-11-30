@@ -1,7 +1,7 @@
-"""M2 experiments: LLR + CBFC on one 800G link. Writes plots to docs/experiments/img/
+"""LLR + CBFC on one 800G link. Writes plots to docs/experiments/img/
 and numbers to docs/experiments/llr-cbfc-results.json.
 
-    .venv/bin/python tools/run_m2.py
+    .venv/bin/python tools/run_link.py
 """
 
 import json

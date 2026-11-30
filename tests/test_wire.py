@@ -1,4 +1,4 @@
-"""sim/wire.py byte accounting must match the real frames sue/frame.py builds (M1)."""
+"""sim/wire.py byte accounting must match the real frames sue/frame.py builds."""
 
 import pytest
 

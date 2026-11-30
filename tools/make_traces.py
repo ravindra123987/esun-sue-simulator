@@ -107,7 +107,7 @@ SCENARIOS = [
                  "frames go on to XPU B with a hole. Only the transport (RODL) could recover it.",
          watch="No NACK, no replay, no replay buffers. The credits the lost frame used come back only when a "
                "CC_Update shows them missing."),
-    # ---- SUE-T endpoint (M3): two SUE-T instances on the one-hop fabric, same picture
+    # ---- SUE-T endpoint: two SUE-T instances on the one-hop fabric, same picture
     dict(id="suet-stores", kind="endpoint", title="SUE-T: packed stores, operational ACK", sim_ns=1300,
          wl=dict(op="store", bytes=16384, senders=["A"]), suet=dict(ack_mode="operational"),
          summary="XPU A issues 64 stores of 256 B to XPU B at 1.6 Tb/s, twice what one 800G port carries. The "
@@ -157,9 +157,9 @@ SCENARIOS = [
                  "packet carries one 256 B store (292 B on the wire) and every packet gets its own ACK.",
          watch="Wire efficiency in the Counters stays below 80%: §7.3's work-conserving scheduler never waits "
                "to pack. Packing is a property of the load, not of the scheduler."),
-    # ---- captured on the wire (M4): emulator runs with two XPUs, both links captured, tools/pcap2trace.py
+    # ---- captured on the wire: emulator runs with two XPUs, both links captured, tools/pcap2trace.py
     dict(id="cap-clean", kind="captured", title="Captured: a clean run", pcap="cap-clean",
-         summary="The M4 emulator with two XPUs: XPU A writes 64 KB to XPU B through the user-space switch. Every "
+         summary="The emulator with two XPUs: XPU A writes 64 KB to XPU B through the user-space switch. Every "
                  "frame and control unit here was captured on the two veths; times are real (milliseconds), only the "
                  "crossing of each cable is drawn slower so you can see it.",
          watch="The LLR_INIT handshake at the start, then data frames carrying LLR sequence numbers, a stream of LLR "
@@ -180,7 +180,7 @@ SCENARIOS = [
                  "gap, NACKs, and XPU A goes back and resends in order.",
          watch="No LLR units at all: no sequence numbers, no ACK/NACK control blocks. Every repair is end to end, "
                "flagged as a RODL retransmission."),
-    # ---- planes and recovery (M5): five designs on 4 XPUs x 4 planes, one fault each (tools/planes_trace.py)
+    # ---- planes and recovery: five designs on 4 XPUs x 4 planes, one fault each (tools/planes_trace.py)
     dict(id="planes-plane-kill", kind="planes", fault="plane-kill", title="Plane 1 dies at 5 µs",
          summary="Every cable of plane 1 goes down for good. The five designs from docs/where-should-retry-live.md each "
                  "recover (or not) in their own way: pinned SUE-T never leaves the dead plane, failover moves its PDCs, "
@@ -210,11 +210,11 @@ SCENARIOS = [
     dict(id="planes-reorder", kind="planes", fault="reorder", title="Spraying over unequal planes: in order or not",
          summary="Two planes, plane 1's cables 20 m instead of 3 m. Spraying every packet over both reorders them. With "
                  "in-order RODL every reorder looks like a loss (NACK, Go-Back-N); with out-of-order delivery and SACK it "
-                 "costs nothing. M3's T5 and M5's argument for RUD.",
+                 "costs nothing. Endpoint experiment T5 and the planes study's argument for RUD.",
          watch="The in-order row's stalls and resends against the SACK row finishing at full rate."),
-    # ---- the P4 switch (M6): bmv2's own log of each test frame (tools/p4_trace.py, docs/experiments/p4-results.json)
+    # ---- the P4 switch: bmv2's own log of each test frame (tools/p4_trace.py, docs/experiments/p4-results.json)
     dict(id="p4-pipeline", kind="p4", title="What the P4 switch did with each frame",
-         summary="The 14 test frames from the M6 checks (emu/p4check.py), as bmv2 running p4/esun_switch.p4 logged them: "
+         summary="The 14 test frames from the frame checks (emu/p4check.py), as bmv2 running p4/esun_switch.p4 logged them: "
                  "which parser states each took, which tables it hit and with what key, the queue it was given, whether "
                  "egress marked ECN, and what each XPU actually received.",
          watch="The ingress stage: UFH_16 frames are forwarded on the 16-bit destination id, ESUN and IP frames on the "

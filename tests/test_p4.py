@@ -1,5 +1,5 @@
 """The P4 switch (p4/esun_switch.p4): the compiled program agrees with the Scapy layers, and the recorded
-bmv2 results (tools/run_m6.py, run in the VM) passed. bmv2 itself runs only in the VM."""
+bmv2 results (tools/run_p4.py, run in the VM) passed. bmv2 itself runs only in the VM."""
 
 import json
 from pathlib import Path

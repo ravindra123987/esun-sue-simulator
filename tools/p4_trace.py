@@ -1,6 +1,6 @@
-"""M6 packet-viewer scenario: what the P4 switch (p4/esun_switch.p4 in bmv2) did with each test frame.
+"""What the P4 switch (p4/esun_switch.p4 in bmv2) did with each test frame.
 
-Input is docs/experiments/p4-results.json, written by tools/run_m6.py in the lab: per frame the bytes sent (as
+Input is docs/experiments/p4-results.json, written by tools/run_p4.py in the lab: per frame the bytes sent (as
 the fields the switch reads), bmv2's own log of that packet (parser states, table lookups, the program's log_msg
 lines, egress port, dropped or sent) and what each XPU received. Nothing here is simulated; the drop reasons are
 read back from the program's rules (p4/esun_switch.p4) because a direct `drop()` call is not a table hit and
@@ -109,6 +109,6 @@ def build(path: Path = RESULTS) -> dict:
                   "chips": ["bmv2 simple_switch 1.15.8", "p4/esun_switch.p4", f"{n} test frames from emu/p4check.py",
                             f"{r['pairing']['bmv2_packets']} bmv2 log records paired", f"{fwd} forwarded · {n - fwd} dropped",
                             f"{STEP} steps per frame"],
-                  "intro": "Each test frame from the M6 checks walks the switch's pipeline as bmv2 logged it. "
+                  "intro": "Each test frame from the frame checks walks the switch's pipeline as bmv2 logged it. "
                            "Press Play, or click a stage or a frame in the strip below."},
     }

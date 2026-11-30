@@ -1,4 +1,4 @@
-"""netns emulator (M4): real frames on veths, a user-space switch, SUE-T endpoints, fault injection.
+"""netns emulator: real frames on veths, a user-space switch, SUE-T endpoints, fault injection.
 
     emu/shim.py      how the link layer's preamble/CtlOS fields appear on a veth (decision E1)
     emu/port.py      one link end in real time: LLR (UEC §5.1) + CBFC (§5.2) on a raw socket

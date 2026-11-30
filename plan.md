@@ -134,6 +134,16 @@ p4/             bmv2 ESUN switch
 pcaps/golden/   reference captures
 ```
 
+## Ideas
+Things worth doing that are not on the milestone list yet. An idea moves to a milestone when it is started.
+
+- **Multi-plane fallback for SUE-T** (2026-11-19). SUE-T 1.0 §7.5 leaves "a connection can be moved to a different port" as future work; AMD's UALoE states it as a feature (a failed link or switch falls back to another plane). M5 already has a first design, the *SUE-T + failover* column in [docs/where-should-retry-live.md](docs/where-should-retry-live.md): it survives every plane fault, but finishes the plane-kill run in 85 µs against 53 µs for the spray designs. What is left to make it a proposal and not just a simulator switch:
+  - A failure the sender cannot see (the switch → remote XPU cable): today only timeouts find it. Could the switch or the receiver tell the sender?
+  - Choosing the new port knowing the receiver's load, so two moved PDCs do not share one downlink (M5-2).
+  - Moving back when the plane returns, with a probe (M5-5).
+  - The wire rules: how the receiver accepts a PDC arriving on a new port, and what happens to the hidden PSN and the packets in flight during the move.
+  - The same runs with more XPUs per plane (M5-11) and on the 4-plane emulator.
+
 ## Open questions
 - [x] ESUN header vs UEC UFH: separate designs. ESUN keeps 48-bit MACs and adds a 4-byte EH; UFH overlays the MACs. See specs/README.md.
 - [x] Over ESUN, which bytes does the UET CRC cover? **Decision D3:** from the DA, EH CoS/ECN/TTL masked. See docs/findings/m1-decisions.md. (M1)

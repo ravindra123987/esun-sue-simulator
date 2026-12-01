@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install tshark (for the dissector tests)
+        run: |
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark
+          tshark --version | head -1
+      # The runner's AppArmor profile for tshark does not let it read files in the
+      # checkout directory, but does allow /tmp, so the tests run from a copy there.
+      - name: Install and test
+        run: |
+          cp -r "$GITHUB_WORKSPACE" /tmp/repo
+          cd /tmp/repo
+          pip install -e '.[dev,sim]'
+          python -m pytest -q

@@ -3,6 +3,7 @@ name = "esun-sue-simulator"
 version = "0.1.0"
 description = "Learning Ethernet scale-up by building it: SUE-T, ESUN and the UEC link layer"
 requires-python = ">=3.11"
+license = {text = "MIT"}
 dependencies = ["scapy==2.6.1"]
 
 [project.optional-dependencies]

@@ -1,5 +1,7 @@
 # esun-sue-simulator
 
+[![tests](https://github.com/ravindra123987/esun-sue-simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/ravindra123987/esun-sue-simulator/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Ethernet scale-up networking, built to be understood: **SUE-T** (the endpoint transport), **ESUN** (the L2 framing) and the **UEC link layer** under them (LLR, CBFC, UET CRC). The protocols run in a discrete-event simulator for timing and in a Linux network-namespace emulator for real frames and failures, and are compared with the end-to-end recovery of scale-out designs ([srv6-mrc-emulator](https://github.com/segmentrouting/srv6-mrc-emulator), MetaRoCE).
 
 > **The question it answers:** where should the retry live, at the link (LLR + CBFC) or end to end (MRC, MetaRoCE)?
@@ -48,6 +50,14 @@ tshark -X lua_script:wireshark/sue.lua -r pcaps/emu/ber-llr-link1.pcap     # LLR
 
 The emulator and the P4 switch need Linux and root (`tools/run_emulator.py`, `tools/run_p4.py`); [docs/experiments/emulator.md](docs/experiments/emulator.md) and [docs/p4-switch.md](docs/p4-switch.md) have the recipes.
 
+## What the dissector shows
+
+`wireshark/sue.lua` decodes the UEC 1.1 frames that Wireshark's built-in UET dissector (UEC 1.0.1) does not: UFH_16, RODL, the Unified Local SES headers, the ESUN header and the UET CRC. Over UFH_16 the packet sequence number is not on the wire, so the dissector recovers it from the CRC and flags gaps and retransmissions.
+
+![tshark output for a loss-and-retransmission capture, decoded by sue.lua](docs/img/tshark-sue-lua.png)
+
+This is unedited `tshark` 4.6.9 output for [pcaps/golden/10-ufh16-loss-and-retx.pcap](pcaps/golden/10-ufh16-loss-and-retx.pcap), rendered as an image: the packet list, then packet 5 below its Ethernet header. Packet 3 arrives with a gap of one, and packets 5 to 7 are the Go-Back-N retransmission. The same script loads in the Wireshark GUI (`wireshark -X lua_script:wireshark/sue.lua -r <capture>`); see [wireshark/README.md](wireshark/README.md).
+
 ## Layout
 
 ```
@@ -85,6 +95,10 @@ python3 tools/live.py      # Python 3.11+, standard library only; --port N to ch
 
 To add a scenario, add an entry to `SCENARIOS` in `tools/make_traces.py` and rerun it. `tests/test_trace.py` fails if `traces.js` is out of date.
 
-## Specs
+## Specs, affiliation and licence
 
-Public specs only. The PDFs are not committed; [specs/README.md](specs/README.md) lists where to download each one.
+Built from public specifications only. The PDFs are not committed; [specs/README.md](specs/README.md) lists where to download each one. The write-ups quote short passages and cite section numbers so each claim can be checked against its source.
+
+This is an independent personal project. It is not affiliated with or endorsed by the Open Compute Project, the Ultra Ethernet Consortium, the UALink Consortium, Broadcom, AMD or any other organisation named here, and it is not a reference implementation of any specification. Where a specification leaves something open, the choice made here is listed in [docs/findings/decisions.md](docs/findings/decisions.md), and every figure names its modelling assumptions.
+
+The code is released under the [MIT licence](LICENSE).

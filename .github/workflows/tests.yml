@@ -23,15 +23,11 @@ jobs:
           sudo apt-get update -q
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tshark
           tshark --version | head -1
-      - name: Diagnose tshark file access
+      # The runner's AppArmor profile for tshark does not let it read files in the
+      # checkout directory, but does allow /tmp, so the tests run from a copy there.
+      - name: Install and test
         run: |
-          lsb_release -ds; which tshark; ls -l $(readlink -f $(which tshark))
-          ls /etc/apparmor.d | grep -i -E "shark|dumpcap" || echo "no apparmor profile by name"
-          tshark -r pcaps/golden/01-ufh16-rodl-syn-read.pcap | head -2 || true
-          cp pcaps/golden/01-ufh16-rodl-syn-read.pcap /tmp/a.pcap && tshark -r /tmp/a.pcap | head -2 || true
-          ls -ld . pcaps pcaps/golden pcaps/golden/01-ufh16-rodl-syn-read.pcap wireshark/sue.lua
-          sudo dmesg | grep -i -E "apparmor.*(denied|shark)" | tail -5 || true
-      - name: Install
-        run: pip install -e '.[dev,sim]'
-      - name: Test
-        run: python -m pytest -q
+          cp -r "$GITHUB_WORKSPACE" /tmp/repo
+          cd /tmp/repo
+          pip install -e '.[dev,sim]'
+          python -m pytest -q

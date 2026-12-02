@@ -58,6 +58,8 @@ The emulator and the P4 switch need Linux and root (`tools/run_emulator.py`, `to
 
 This is unedited `tshark` 4.6.9 output for [pcaps/golden/10-ufh16-loss-and-retx.pcap](pcaps/golden/10-ufh16-loss-and-retx.pcap), rendered as an image: the packet list, then packet 5 below its Ethernet header. Packet 3 arrives with a gap of one, and packets 5 to 7 are the Go-Back-N retransmission. The same script loads in the Wireshark GUI (`wireshark -X lua_script:wireshark/sue.lua -r <capture>`); see [wireshark/README.md](wireshark/README.md).
 
+Part of this is now in Wireshark itself: RODL and the Unified Local headers were merged into Wireshark's development branch in December 2026 ([!28583](https://gitlab.com/wireshark/wireshark/-/merge_requests/28583)), and UFH_16 with the hidden PSN is under review. [wireshark/UPSTREAM.md](wireshark/UPSTREAM.md) has the status.
+
 ## Layout
 
 ```

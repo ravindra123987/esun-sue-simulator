@@ -1,13 +1,13 @@
 # Porting sue.lua into Wireshark
 
-How the Lua prototype maps onto a C change to `epan/dissectors/packet-uet.c` (and `packet-macctrl.c` for CBFC). The first part is merged upstream and the second is under review; see the status below.
+How the Lua prototype maps onto a C change to `epan/dissectors/packet-uet.c` (and `packet-macctrl.c` for CBFC). Two of the three parts are merged upstream; see the status below.
 
-## Where things stand upstream (2026-12-02)
+## Where things stand upstream (2026-12-15)
 
 | Part | Merge request | State |
 |---|---|---|
 | RODL (general format) and the Unified Local semantic headers over UDP and IP | [!28583](https://gitlab.com/wireshark/wireshark/-/merge_requests/28583) | merged 2026-12-02, in Wireshark's development branch |
-| UFH_16 (EtherType 0xE790): RODL, ACK, NACK and control packets, and the CRC with the hidden PSN | [!28622](https://gitlab.com/wireshark/wireshark/-/merge_requests/28622) | draft, under review |
+| UFH_16 (EtherType 0xE790): RODL, ACK, NACK and control packets, and the CRC with the hidden PSN | [!28622](https://gitlab.com/wireshark/wireshark/-/merge_requests/28622) | merged 2026-12-11, in Wireshark's development branch |
 | CBFC CC_Update in the MAC control dissector | not started | |
 
 Background: `packet-uet.c` was merged 2025-12-18 (MR !22094), written against UEC 1.0.1. Before the work above it decoded PDS types 1-14, the standard SES headers, TSS and the UET CRC over IP, and nothing from UEC 1.1.
@@ -35,7 +35,7 @@ What changed between the Lua prototype and the C version:
 
 ## Questions put to the maintainers
 
-Listed in the description of !28622, because the specification can be read more than one way:
+Listed in the description of !28622, because the specification can be read more than one way. The change was merged with these readings:
 
 - Where the hidden PSN goes in the CRC input when a short frame is padded (after the padding, following Figure 3-122).
 - The byte order of the appended PSN (network order).

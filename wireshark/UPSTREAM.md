@@ -2,13 +2,13 @@
 
 How the Lua prototype maps onto a C change to `epan/dissectors/packet-uet.c` (and `packet-macctrl.c` for CBFC). Two of the three parts are merged upstream; see the status below.
 
-## Where things stand upstream (2026-12-15)
+## Where things stand upstream (2026-12-16)
 
 | Part | Merge request | State |
 |---|---|---|
 | RODL (general format) and the Unified Local semantic headers over UDP and IP | [!28583](https://gitlab.com/wireshark/wireshark/-/merge_requests/28583) | merged 2026-12-02, in Wireshark's development branch |
 | UFH_16 (EtherType 0xE790): RODL, ACK, NACK and control packets, and the CRC with the hidden PSN | [!28622](https://gitlab.com/wireshark/wireshark/-/merge_requests/28622) | merged 2026-12-11, in Wireshark's development branch |
-| CBFC CC_Update in the MAC control dissector | not started | |
+| MAC Control extension opcode (0xFFFE) and the UE CC_Update message (credit-based flow control) | [!28890](https://gitlab.com/wireshark/wireshark/-/merge_requests/28890) | merged 2026-12-15, in Wireshark's development branch |
 
 Background: `packet-uet.c` was merged 2025-12-18 (MR !22094), written against UEC 1.0.1. Before the work above it decoded PDS types 1-14, the standard SES headers, TSS and the UET CRC over IP, and nothing from UEC 1.1.
 
@@ -31,7 +31,8 @@ What changed between the Lua prototype and the C version:
 | `sue.crc`, `sue.crc.status` | the existing `uet.crc`, `uet.crc.status` |
 | PSN tracking in Lua tables keyed by {src, dst, spdcid} | a `wmem_map` in file scope with the same key; the per-frame result is stored as proto data |
 | preferences `sue.assume_psn`, `sue.psn_window`, `sue.psn_before_pad` | none: the window is a constant (64) and the PSN goes after the padding |
-| ESUN header, LLR shim, CF_Update, CC_Update | Lua only |
+| CC_Update | `macc.ext.oui`, `macc.ue.msg_type`, `macc.ue.s_vc_cc` in the MAC Control dissector |
+| ESUN header, LLR shim, CF_Update | Lua only |
 
 ## Questions put to the maintainers
 

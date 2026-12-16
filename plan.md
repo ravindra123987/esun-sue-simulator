@@ -43,7 +43,7 @@ Specs and how they relate are in [specs/README.md](specs/README.md).
 ## Next
 
 - **UALoE and UALink.** UALoE (UALink's memory operations over ESUN Ethernet) has no public wire specification, so a model has to take the operations and ordering rules from the UALink 200G 1.0 specification, carry them over the ESUN, LLR and flow-control models here, and state each invented choice as an assumption. Native UALink can follow its specification: a flit-level simulator for an efficiency and behaviour comparison with SUE-T's Unified Local mapping.
-- **Wireshark.** The built-in `packet-uet.c` decodes UEC 1.0.1 only. [wireshark/UPSTREAM.md](wireshark/UPSTREAM.md) describes how `sue.lua` would map onto it for the UEC 1.1 additions (RODL, Unified Local SES, UFH, the CRC over UFH_16, CC_Update).
+- **Wireshark.** The C port of `sue.lua` went upstream in three parts, all merged: RODL and the Unified Local headers ([!28583](https://gitlab.com/wireshark/wireshark/-/merge_requests/28583)), UFH_16 with the hidden PSN ([!28622](https://gitlab.com/wireshark/wireshark/-/merge_requests/28622)), and the CC_Update credit message ([!28890](https://gitlab.com/wireshark/wireshark/-/merge_requests/28890)). The ESUN header waits for an assigned EtherType and stays in Lua. Status and notes: [wireshark/UPSTREAM.md](wireshark/UPSTREAM.md).
 
 ## Ideas
 

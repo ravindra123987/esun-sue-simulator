@@ -56,6 +56,7 @@ Things worth doing that are not started. An idea moves to *Next* when it is.
   - The wire rules: how the receiver accepts a PDC arriving on a new port, and what happens to the hidden PSN and the packets in flight during the move.
   - The same runs with more XPUs per plane (PL-11) and on the four-plane emulator.
 - **Simulator and emulator.** A second virtual channel per link; switch pipeline latency and four traffic classes; loads, delivery ACKs and ESUN framing on the emulator's endpoints; congestion (a lossy switch with trimming) in the emulator; adaptive transport timers; a Tofino/TNA port of the P4 switch.
+- **Other ways to run the emulator** (2026-12-21). Run the lab in containerlab, with each XPU and switch as a container node, in place of the hand-built namespaces; and do more of the switch in P4. To be discussed before anything is started. Known limit: a P4 pipeline cannot do LLR or CBFC ([docs/p4-switch.md](docs/p4-switch.md)).
 - **Packet viewer.** A JavaScript test harness (every scenario loads, Play reaches the end, the inspector opens for every block); touch support and a phone layout for the dock; exporting the current picture as a PNG; a separate flit-level renderer for native UALink.
 
 ## Open questions

@@ -147,7 +147,7 @@ docs/           write-ups, results, and viz/ (the packet viewer)
 specs/          where to download each specification (the PDFs are not committed)
 ```
 
-The packet viewer has its own notes in [docs/viz/README.md](docs/viz/README.md). What comes next is in [plan.md](plan.md).
+The packet viewer has its own notes in [docs/viz/README.md](docs/viz/README.md).
 
 ## Scope and limits
 

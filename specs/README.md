@@ -67,4 +67,4 @@ Gaps for the emulator:
 - UET CRC coverage over ESUN is undefined: UEC starts it at the IP source address or at UFH.
 - It's unclear whether the 2-byte UET entropy field follows EH-ET.
 - ESUN cites UEC 1.0.2, while SUE-T cites UEC 1.1.
-- EH-ET has no value yet, and as of 2026-11-14 no public implementation uses one. The transport after the EH is set by fabric-wide configuration (SUE-T §7). The emulator uses 0x88B5 + `ESUN_PAYLOAD=rodl` (see plan.md open questions).
+- EH-ET has no value yet, and as of 2026-11-14 no public implementation uses one. The transport after the EH is set by fabric-wide configuration (SUE-T §7). The emulator uses 0x88B5 + `ESUN_PAYLOAD=rodl` (decisions D1 and D2 in [docs/findings/decisions.md](../docs/findings/decisions.md)).

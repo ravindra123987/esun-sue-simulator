@@ -92,7 +92,7 @@ One XPU sends 4 MB (2048 packets of eight 256 B stores) to another through the s
 | Switch forward (zlib CRC-32 on the shim, table lookup) | well under 0.1 ms per frame |
 | Credit stalls at the sender | 2001 |
 
-The packet socket is not the limit; the Python endpoints are, and most of the sender's time is spent waiting for credits that come back at the CtlOS cadence from a receiver that parses and verifies each packet in pure Python. AF_XDP would move the kernel copy, which is not where the time goes; an endpoint data path in C or Rust would. For the purpose of this emulator (behaviour and captures, a few thousand packets per scenario) AF_PACKET is enough, which answers the open question in plan.md.
+The packet socket is not the limit; the Python endpoints are, and most of the sender's time is spent waiting for credits that come back at the CtlOS cadence from a receiver that parses and verifies each packet in pure Python. AF_XDP would move the kernel copy, which is not where the time goes; an endpoint data path in C or Rust would. For the purpose of this emulator (behaviour and captures, a few thousand packets per scenario) AF_PACKET is enough; AF_XDP would not change the result.
 
 ### What the first run taught (and why E2, E4 and E8 exist)
 
